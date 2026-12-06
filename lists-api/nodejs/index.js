@@ -16,7 +16,8 @@ if (!apiKey || apiKey === 'your-api-key-here') {
 const params = new URLSearchParams({ KEY: apiKey, TECH: tech });
 const attributeFilters = [
   'SPEND', 'REVENUE', 'SKU', 'FOLLOWERS', 'EMPLOYEES', 'SITEMAP',
-  'PAGERANK', 'BWRANK', 'TRANCO', 'MAJESTIC', 'BWS', 'ECAT',
+  'PAGERANK', 'BWRANK', 'TRANCO', 'MAJESTIC', 'BWS',
+  'ECOMMERCE_CATEGORY', 'PRIMARY_BUSINESS', 'BUSINESS_MODEL', 'TARGET_CUSTOMER', 'CUSTOMER_SIZE',
   'AIM', 'AIO', 'AIR', 'AIV',
 ];
 
@@ -72,7 +73,7 @@ async function main() {
     const pageParams = new URLSearchParams(params);
     if (currentOffset) pageParams.set('OFFSET', currentOffset);
 
-    const url = `https://api.builtwith.com/lists13/api.json?${pageParams.toString()}`;
+    const url = `https://api.builtwith.com/lists14/api.json?${pageParams.toString()}`;
 
     console.log(`Fetching page ${page}...`);
     const result = await fetch(url);

@@ -19,7 +19,8 @@ if not api_key or api_key == "your-api-key-here":
 params = {"KEY": api_key, "TECH": tech}
 attribute_filters = [
     "SPEND", "REVENUE", "SKU", "FOLLOWERS", "EMPLOYEES", "SITEMAP",
-    "PAGERANK", "BWRANK", "TRANCO", "MAJESTIC", "BWS", "ECAT",
+    "PAGERANK", "BWRANK", "TRANCO", "MAJESTIC", "BWS",
+    "ECOMMERCE_CATEGORY", "PRIMARY_BUSINESS", "BUSINESS_MODEL", "TARGET_CUSTOMER", "CUSTOMER_SIZE",
     "AIM", "AIO", "AIR", "AIV",
 ]
 
@@ -66,7 +67,7 @@ while True:
         page_params["OFFSET"] = current_offset
 
     print(f"Fetching page {page}...")
-    response = requests.get("https://api.builtwith.com/lists13/api.json", params=page_params)
+    response = requests.get("https://api.builtwith.com/lists14/api.json", params=page_params)
     response.raise_for_status()
     result = response.json()
 

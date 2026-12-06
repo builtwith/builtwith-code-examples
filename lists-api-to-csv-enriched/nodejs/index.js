@@ -14,7 +14,8 @@ const LIVEONLY = (process.env.LIVEONLY || 'true').toLowerCase() !== 'false';
 const ENRICH_DELAY = parseFloat(process.env.ENRICH_DELAY || '0.5') * 1000;
 const ATTRIBUTE_FILTERS = [
   'SPEND', 'REVENUE', 'SKU', 'FOLLOWERS', 'EMPLOYEES', 'SITEMAP',
-  'PAGERANK', 'BWRANK', 'TRANCO', 'MAJESTIC', 'BWS', 'ECAT',
+  'PAGERANK', 'BWRANK', 'TRANCO', 'MAJESTIC', 'BWS',
+  'ECOMMERCE_CATEGORY', 'PRIMARY_BUSINESS', 'BUSINESS_MODEL', 'TARGET_CUSTOMER', 'CUSTOMER_SIZE',
   'AIM', 'AIO', 'AIR', 'AIV',
 ];
 
@@ -139,7 +140,7 @@ async function fetchDomains(tech, otherTechs, maxDomains, country, since) {
     if (offset) params.set('OFFSET', offset);
 
     console.log(`  Lists API page ${page}...`);
-    const data = await httpGet(`https://api.builtwith.com/lists13/api.json?${params}`);
+    const data = await httpGet(`https://api.builtwith.com/lists14/api.json?${params}`);
 
     for (const entry of data.Results || []) {
       if (entries.length >= maxDomains) break;
@@ -162,7 +163,7 @@ async function enrichDomain(domain) {
   const params = new URLSearchParams({ KEY: API_KEY, LOOKUP: domain });
   if (LIVEONLY) params.append('LIVEONLY', 'y');
 
-  const data = await httpGet(`https://api.builtwith.com/v26/api.json?${params}`);
+  const data = await httpGet(`https://api.builtwith.com/v27/api.json?${params}`);
   const results = data.Results || [];
   return results[0] || null;
 }

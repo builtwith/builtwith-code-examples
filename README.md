@@ -2,13 +2,17 @@
 
 ## Current API endpoints
 
-Uses Domain v26, Lists v13, Relationships v5, and MCP Registry v2 where supported. Existing unversioned registry methods now use v2; explicit v2 aliases remain available. Registry JSON is an array with per-endpoint tools and discovery `Overview` objects.
+Existing unversioned registry methods now use v2; explicit v2 aliases remain available. Registry JSON is an array with per-endpoint tools and discovery `Overview` objects.
 
 Relationships requests return one page (up to 1000 records). Pass `next_page` as `PAGE` while `more_results` is true, keeping the lookup domain and IP option unchanged. `OFFSET` and `SKIP` are not supported. Bulk Domain retains its separate `/v23/domain/bulk` routes.
 
-## Domain API v26
+## Lists API
 
-Domain lookups now use API v26. Technology records include numeric `confidence` scores from 0 to 1. Full JSON responses include `Meta.company_reg`, an array of company registration records with string `type` and `number` fields; registration numbers preserve leading zeros. The array is empty when unavailable or metadata is excluded. See the [API reference](https://api.builtwith.com/llms.txt). Asynchronous bulk jobs continue to use the separate `/v23/domain/bulk` endpoints.
+Filter technology lists by `ECOMMERCE_CATEGORY`, `PRIMARY_BUSINESS`, `BUSINESS_MODEL`, `TARGET_CUSTOMER`, and `CUSTOMER_SIZE`. For example, `TECH=Shopify&BUSINESS_MODEL=B2B&META=yes` returns matching Shopify sites with metadata. Pass each `NextOffset` back as `OFFSET` until it equals `END`, including after empty pages.
+
+## Domain API
+
+Domain metadata includes ranked `BusinessModel`, `TargetCustomer`, and `CustomerSize` arrays. Each entry has a `Name` and a `Likelihood` score from 0 to 100. Technology records include numeric `confidence` scores from 0 to 1. Full JSON responses include `Meta.company_reg`, an array of company registration records with string `type` and `number` fields; registration numbers preserve leading zeros. The array is empty when unavailable or metadata is excluded. See the [API reference](https://api.builtwith.com/llms.txt). Asynchronous bulk jobs continue to use the separate `/v23/domain/bulk` endpoints.
 
 > A collection of ready-to-run examples and utilities for the [BuiltWith API](https://api.builtwith.com) — helping you build smarter sales pipelines, enrich CRMs, and analyze the web's technology landscape.
 

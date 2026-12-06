@@ -1,6 +1,6 @@
 # BuiltWith Lists API
 
-Get lists of websites using a specific technology, with support for filtering, meta data, and automatic pagination.
+Get lists of websites using a specific technology, with support for filtering, metadata, and automatic pagination. For example, set `TECH=Shopify`, `BUSINESS_MODEL=B2B`, and `META=yes` in the example environment. The script follows `NextOffset` through empty pages until `END`.
 
 ## Prerequisites
 
@@ -85,11 +85,16 @@ Both scripts automatically page through all results using the `NextOffset` value
 | `REVENUE` | No | Estimated ecommerce sales revenue filter (e.g. `100000|GT`) |
 | `SKU` | No | Product count filter (e.g. `1000|GTE`) |
 | `EMPLOYEES` | No | Employee count filter (e.g. `50|GTE`) |
-| `FOLLOWERS`, `SITEMAP`, `PAGERANK`, `BWRANK`, `TRANCO`, `MAJESTIC`, `BWS`, `ECAT`, `AIM`, `AIO`, `AIR`, `AIV` | No | Additional numeric attribute filters |
+| `FOLLOWERS`, `SITEMAP`, `PAGERANK`, `BWRANK`, `TRANCO`, `MAJESTIC`, `BWS`, `AIM`, `AIO`, `AIR`, `AIV` | No | Additional numeric attribute filters |
+| `ECOMMERCE_CATEGORY`, `PRIMARY_BUSINESS`, `BUSINESS_MODEL`, `TARGET_CUSTOMER`, `CUSTOMER_SIZE` | No | Named classification filters |
 | `ALL` | No | Set to `yes` to include historical (non-live) sites. Cannot be used with `SINCE` |
 | `OFFSET` | No | Resume from a specific page — use the `NextOffset` value from a previous response |
 
 Numeric filters accept `number|operator`, where operator is `EQ`, `LT`, `LTE`, `GT`, or `GTE`. If the operator is omitted, `GTE` is used. Attribute filters are combined with AND.
+
+Use a single ecommerce category ID. For the four business filters, separate values with commas to match any value within a filter. A site must match every filter you supply. The public `ECOMMERCE_CATEGORIES=yes` and `PRIMARY_BUSINESSES=yes` lookups return `Id` and `Name` pairs on the Lists JSON and XML endpoints.
+
+With `META=yes`, each result can include `PrimaryBusiness`, ranked `BusinessModel`, `TargetCustomer`, and `CustomerSize` values, the ecommerce category name, AI scores, BuiltWith rank, sitemap count, and company registration numbers. Fields without data can be omitted.
 
 ## Pagination
 
@@ -102,6 +107,6 @@ Both examples handle pagination automatically, fetching all pages until `NextOff
 
 ## API Reference
 
-- **Endpoint**: `https://api.builtwith.com/lists13/api.json`
+- **Endpoint**: `https://api.builtwith.com/lists14/api.json`
 - **Method**: GET
-- **Parameters**: `KEY`, `TECH`, `OTHERTECHS`, `META`, `COUNTRY`, `OFFSET`, `SINCE`, `ALL`, `SPEND`, `REVENUE`, `SKU`, `FOLLOWERS`, `EMPLOYEES`, `SITEMAP`, `PAGERANK`, `BWRANK`, `TRANCO`, `MAJESTIC`, `BWS`, `ECAT`, `AIM`, `AIO`, `AIR`, `AIV`
+- **Parameters**: `KEY`, `TECH`, `OTHERTECHS`, `META`, `COUNTRY`, `OFFSET`, `SINCE`, `ALL`, `SPEND`, `REVENUE`, `SKU`, `FOLLOWERS`, `EMPLOYEES`, `SITEMAP`, `PAGERANK`, `BWRANK`, `TRANCO`, `MAJESTIC`, `BWS`, `AIM`, `AIO`, `AIR`, `AIV`, `ECOMMERCE_CATEGORY`, `PRIMARY_BUSINESS`, `BUSINESS_MODEL`, `TARGET_CUSTOMER`, `CUSTOMER_SIZE`
